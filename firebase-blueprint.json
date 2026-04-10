@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the user" },
+        "email": { "type": "string", "format": "email", "description": "University email" },
+        "avatar": { "type": "string", "description": "Profile picture URL" },
+        "university": { "type": "string", "description": "University name" },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "User role" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "role"]
+    },
+    "Art": {
+      "title": "Art",
+      "description": "Artwork listing",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the artwork" },
+        "description": { "type": "string", "description": "Detailed description" },
+        "imageUrl": { "type": "string", "description": "Main image URL" },
+        "artistId": { "type": "string", "description": "UID of the artist" },
+        "artistName": { "type": "string", "description": "Name of the artist" },
+        "type": { "type": "string", "enum": ["fixed", "auction"], "description": "Sale type" },
+        "price": { "type": "number", "description": "Price for fixed sale" },
+        "startingBid": { "type": "number", "description": "Starting bid for auction" },
+        "currentBid": { "type": "number", "description": "Current highest bid" },
+        "endTime": { "type": "string", "format": "date-time", "description": "Auction end time" },
+        "category": { "type": "string", "description": "Art category" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "artistId", "type", "category"]
+    },
+    "Bid": {
+      "title": "Bid",
+      "description": "Auction bid record",
+      "type": "object",
+      "properties": {
+        "artId": { "type": "string", "description": "ID of the artwork" },
+        "bidderId": { "type": "string", "description": "UID of the bidder" },
+        "bidderName": { "type": "string", "description": "Name of the bidder" },
+        "amount": { "type": "number", "description": "Bid amount" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["artId", "bidderId", "amount"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/arts/{artId}": {
+      "schema": "Art",
+      "description": "Artwork listings"
+    },
+    "/arts/{artId}/bids/{bidId}": {
+      "schema": "Bid",
+      "description": "Bids for a specific artwork"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "apiKey": "AIzaSy-MOCK-KEY",
+  "authDomain": "artstudent-mock.firebaseapp.com",
+  "projectId": "artstudent-mock",
+  "storageBucket": "artstudent-mock.appspot.com",
+  "messagingSenderId": "123456789",
+  "appId": "1:123456789:web:abcdef",
+  "firestoreDatabaseId": "(default)"
+}
